@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>온라인 사주 보기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔮 온라인 사주 보기</h1>
+            <p>생년월일시를 입력하시면 사주명식과 인생 운세를 알려드립니다</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="year">년도</label>
+                <select id="year" class="combo-box"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="month">월</label>
+                <select id="month" class="combo-box"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="day">일</label>
+                <select id="day" class="combo-box"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="hour">시</label>
+                <select id="hour" class="combo-box"></select>
+            </div>
+
+            <div class="input-group">
+                <label for="gender">성별</label>
+                <select id="gender" class="combo-box">
+                    <option value="male">남성</option>
+                    <option value="female">여성</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="calculate-btn" class="btn-primary">사주 보기</button>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>사주를 분석하고 있습니다...</p>
+        </div>
+
+        <div id="result" class="result-section" style="display: none;">
+            <h2>사주명식</h2>
+            <div class="saju-table">
+                <div class="pillar">
+                    <div class="pillar-title">시주 (時柱)</div>
+                    <div class="stem" id="hour-stem"></div>
+                    <div class="branch" id="hour-branch"></div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-title">일주 (日柱)</div>
+                    <div class="stem" id="day-stem"></div>
+                    <div class="branch" id="day-branch"></div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-title">월주 (月柱)</div>
+                    <div class="stem" id="month-stem"></div>
+                    <div class="branch" id="month-branch"></div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-title">년주 (年柱)</div>
+                    <div class="stem" id="year-stem"></div>
+                    <div class="branch" id="year-branch"></div>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <h2>사주 분석</h2>
+                <div id="analysis-content" class="content-box"></div>
+            </div>
+
+            <div class="fortune-section">
+                <h2>인생 운세</h2>
+                <div id="fortune-content" class="content-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="saju.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
